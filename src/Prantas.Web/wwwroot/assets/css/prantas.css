@@ -1,9 +1,16 @@
 @import url('https://fonts.googleapis.com/css2?family=Ubuntu+Mono:wght@700&display=swap');
+
+:root{
+    --prantas-bg: rgba(33, 33, 33, 1);
+    --prantas-fg: rgba(222, 222, 222, 1);
+    --prantas-font: 'Ubuntu Mono', monospace;
+    color-scheme: dark;
+}
 html, body{ margin: 0; padding: 0; width: 100%; height: 100%; }
 body{
-    background-color: rgba(33, 33, 33, 1);
-    color: rgba(222, 222, 222, 1);
-    font-family: 'Ubuntu Mono', monospace;
+    background-color: var(--prantas-bg);
+    color: var(--prantas-fg);
+    font-family: var(--prantas-font);
 }
 .container{
     display: flex;
@@ -18,6 +25,7 @@ body{
 }
 #mainLogo{
     width: 300px;
+    max-width: 80vw;
     height: auto;
 }
 .text-center{

@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "prantas-web",
+      "runtimeExecutable": "dotnet",
+      "runtimeArgs": ["run", "--project", "src/Prantas.Web/Prantas.Web.csproj", "--launch-profile", "http"],
+      "port": 5147
+    }
+  ]
+}

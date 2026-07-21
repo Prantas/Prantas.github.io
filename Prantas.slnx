@@ -1,0 +1,5 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Prantas.Web/Prantas.Web.csproj" />
+  </Folder>
+</Solution>
