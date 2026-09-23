@@ -50,6 +50,18 @@ jobs:
           chmod 700 ~/.ssh
           chmod 600 ~/.ssh/id_ed25519 ~/.ssh/known_hosts
 
+          # --- TEMPORARY DIAGNOSTICS: remove once the deploy step works ---
+          # Never prints the key itself, only metadata about how it landed.
+          echo "id_ed25519 byte count: $(wc -c < ~/.ssh/id_ed25519)"
+          echo "id_ed25519 line count: $(wc -l < ~/.ssh/id_ed25519)"
+          echo "First line literal: $(head -n1 ~/.ssh/id_ed25519 | cat -A | cut -c1-60)"
+          echo "Fingerprint as materialized in this container:"
+          ssh-keygen -lf ~/.ssh/id_ed25519 || echo "  ssh-keygen could not read this as a valid key"
+          echo "known_hosts contents:"
+          cat -A ~/.ssh/known_hosts
+          echo "HOST=[$HOST] USER=[$USER]"
+          echo "--- end diagnostics ---"
+
           SSH="ssh -i $HOME/.ssh/id_ed25519 -o IdentitiesOnly=yes"
           BASE=/var/www/prantas
           REL="$(date -u +%Y%m%d-%H%M%S)-$(echo "$GITHUB_SHA" | cut -c1-7)"
