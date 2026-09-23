@@ -17,13 +17,18 @@ jobs:
       image: mcr.microsoft.com/dotnet/sdk:10.0
     steps:
       # See ci.yml - actions/checkout needs node, which this image lacks.
+      # Authenticates with the per-job token; the repo is private.
       - name: Checkout
+        env:
+          REPO_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
           git config --global --add safe.directory "$PWD"
           git init -q .
-          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
-          git fetch --depth 1 origin "$GITHUB_REF" || git fetch --depth 1 origin "$GITHUB_SHA"
+          AUTH="$(printf 'x-access-token:%s' "$REPO_TOKEN" | base64 -w0)"
+          URL="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+          git -c http.extraheader="Authorization: Basic $AUTH" fetch --depth 1 "$URL" "$GITHUB_REF" \
+            || git -c http.extraheader="Authorization: Basic $AUTH" fetch --depth 1 "$URL" "$GITHUB_SHA"
           git checkout -q FETCH_HEAD
           git log --oneline -1
 
