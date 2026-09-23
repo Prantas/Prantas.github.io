@@ -1,0 +1,48 @@
+name: CI
+
+# Validation only. Runs on PRs targeting release (and on develop pushes so
+# breakage is caught before a release PR is ever opened). Never deploys.
+on:
+  pull_request:
+    branches: [release]
+  push:
+    branches: [develop]
+
+jobs:
+  build:
+    runs-on: docker
+    container:
+      # The .NET SDK is baked into this image. Forgejo's action mirror
+      # (code.forgejo.org) does not carry actions/setup-dotnet, so pulling the
+      # SDK from an image is both the working option and the faster one.
+      image: mcr.microsoft.com/dotnet/sdk:10.0
+    steps:
+      # NOT actions/checkout. That is a JavaScript action, and forgejo-runner
+      # executes JS actions by running `node` *inside this container* - which
+      # the .NET SDK image does not have. Plain git does the same job with no
+      # extra install. (If this repo ever goes private, add auth here.)
+      - name: Checkout
+        run: |
+          set -euo pipefail
+          git config --global --add safe.directory "$PWD"
+          git init -q .
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+          git fetch --depth 1 origin "$GITHUB_REF" || git fetch --depth 1 origin "$GITHUB_SHA"
+          git checkout -q FETCH_HEAD
+          git log --oneline -1
+
+      - name: Restore
+        run: dotnet restore Prantas.slnx
+
+      - name: Build
+        run: dotnet build Prantas.slnx -c Release --no-restore
+
+      - name: Publish
+        run: dotnet publish src/Prantas.Web/Prantas.Web.csproj -c Release --no-restore -o publish
+
+      - name: Verify publish output
+        run: |
+          set -euo pipefail
+          test -f publish/wwwroot/index.html
+          test -d publish/wwwroot/_framework
+          echo "Payload size: $(du -sh publish/wwwroot | cut -f1)"
