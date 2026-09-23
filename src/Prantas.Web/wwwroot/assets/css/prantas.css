@@ -30,7 +30,54 @@ body{
     width: 300px;
     max-width: 80vw;
     height: auto;
+    transition: opacity 0.8s ease;
 }
 .text-center{
     text-align: center;
+    transition: opacity 0.8s ease;
+}
+body.cosmic-hide-content #mainLogo,
+body.cosmic-hide-content .text-center{
+    opacity: 0;
+}
+.cosmic-stage{
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background: #00000a;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.9s ease;
+}
+.cosmic-stage.active{
+    opacity: 1;
+    pointer-events: auto;
+}
+.cosmic-canvas{
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+.cosmic-skip{
+    position: absolute;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    padding: 0.5rem 1.1rem;
+    background: rgba(222, 222, 222, 0.08);
+    color: var(--prantas-fg);
+    border: 1px solid rgba(222, 222, 222, 0.35);
+    border-radius: 2rem;
+    font-family: var(--prantas-font);
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.5s ease, background 0.2s ease;
+}
+.cosmic-skip.visible{
+    opacity: 0.75;
+}
+.cosmic-skip:hover{
+    background: rgba(222, 222, 222, 0.18);
+    opacity: 1;
 }
