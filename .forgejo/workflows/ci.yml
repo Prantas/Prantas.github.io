@@ -20,14 +20,20 @@ jobs:
       # NOT actions/checkout. That is a JavaScript action, and forgejo-runner
       # executes JS actions by running `node` *inside this container* - which
       # the .NET SDK image does not have. Plain git does the same job with no
-      # extra install. (If this repo ever goes private, add auth here.)
+      # extra install. Authenticates with the per-job token since the repo is
+      # private - a plain anonymous fetch worked fine while it was public but
+      # fails once it isn't.
       - name: Checkout
+        env:
+          REPO_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
           git config --global --add safe.directory "$PWD"
           git init -q .
-          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
-          git fetch --depth 1 origin "$GITHUB_REF" || git fetch --depth 1 origin "$GITHUB_SHA"
+          AUTH="$(printf 'x-access-token:%s' "$REPO_TOKEN" | base64 -w0)"
+          URL="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+          git -c http.extraheader="Authorization: Basic $AUTH" fetch --depth 1 "$URL" "$GITHUB_REF" \
+            || git -c http.extraheader="Authorization: Basic $AUTH" fetch --depth 1 "$URL" "$GITHUB_SHA"
           git checkout -q FETCH_HEAD
           git log --oneline -1
 
