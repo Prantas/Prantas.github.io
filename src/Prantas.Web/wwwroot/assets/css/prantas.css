@@ -30,14 +30,47 @@ body{
     width: 300px;
     max-width: 80vw;
     height: auto;
-    transition: opacity 0.8s ease;
+    opacity: 0;
+    transition: opacity 1s ease;
 }
 .text-center{
     text-align: center;
-    transition: opacity 0.8s ease;
+    opacity: 0;
+    transition: opacity 1s ease;
 }
-body.cosmic-hide-content #mainLogo,
-body.cosmic-hide-content .text-center{
+/* Logo and text sit above the intro canvas (z-index 50) so the real image can
+   fade in over the finished particles - the animation ends ON the logo. */
+#mainLogo, .text-center{
+    position: relative;
+    z-index: 60;
+}
+/* No logo of any kind is shown until the intro has formed it (or the intro
+   is skipped/unavailable). */
+body.cosmic-logo-in #mainLogo,
+body.cosmic-logo-in .text-center,
+body.cosmic-show-content #mainLogo,
+body.cosmic-show-content .text-center{
+    opacity: 1;
+}
+/* Neutral loader (deliberately not the logo) shown until the intro is ready. */
+.cosmic-loader{
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: 28px;
+    height: 28px;
+    margin: -14px 0 0 -14px;
+    border: 2px solid rgba(222, 222, 222, 0.15);
+    border-top-color: rgba(222, 222, 222, 0.7);
+    border-radius: 50%;
+    animation: cosmic-spin 0.9s linear infinite;
+    transition: opacity 0.4s ease;
+}
+@keyframes cosmic-spin{
+    to{ transform: rotate(360deg); }
+}
+body.cosmic-active .cosmic-loader,
+body.cosmic-show-content .cosmic-loader{
     opacity: 0;
 }
 .cosmic-stage{
@@ -47,7 +80,7 @@ body.cosmic-hide-content .text-center{
     background: #00000a;
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.9s ease;
+    transition: opacity 1.1s ease;
 }
 .cosmic-stage.active{
     opacity: 1;

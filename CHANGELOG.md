@@ -1,0 +1,47 @@
+# Changelog
+
+All notable changes to this project are documented here.
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
+the project uses [Semantic Versioning](https://semver.org/). The current version
+is set in `src/Prantas.Web/Prantas.Web.csproj` and exposed in the page
+`<head>` as `<meta name="app-version">`.
+
+## [Unreleased]
+
+## [0.2.0] - 2026-09-24
+
+### Added
+- Motion blur during the camera flight (afterimage pass) and 4x MSAA antialiasing
+  for the intro animation.
+- Neutral loading spinner shown while the intro loads.
+- App version exposed as `<meta name="app-version">` (not shown in the UI).
+
+### Changed
+- The Prantas logo is no longer shown before the intro; it appears only once the
+  intro has formed it (or immediately if the intro can't run).
+- The intro now ends on the real logo image, crossfading over the finished
+  particle logo, instead of ending on aligned particles alone.
+- Camera eases in (slow start on Earth, faster finish), and the intro's ending
+  no longer freezes or drifts out of alignment with the page logo.
+
+### Fixed
+- Page can no longer get stuck on the loader if the intro module fails to load
+  (guaranteed fallback reveal).
+
+## [0.1.0] - 2026-09-23
+
+### Added
+- Blazor WebAssembly "Coming soon" site (migrated from the initial static page).
+- Forgejo Actions CI (build and publish validation on PRs to `release`) and
+  deploy (publish and rsync to production on push to `release`).
+- Deploy documentation and nginx configs.
+- Three.js cosmic intro: camera pulls away from Earth through the solar system
+  to a galaxy that morphs into the Prantas logo, with a skip button, reduced-motion
+  and no-WebGL fallbacks, and vendored three.js (no CDN).
+
+### Changed
+- Home page vertically centered.
+
+[Unreleased]: https://forge.filoxenio.org/Prantas/com.prantas/compare/0.2.0...develop
+[0.2.0]: https://forge.filoxenio.org/Prantas/com.prantas/compare/0.1.0...0.2.0
+[0.1.0]: https://forge.filoxenio.org/Prantas/com.prantas/releases/tag/0.1.0
