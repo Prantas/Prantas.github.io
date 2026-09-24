@@ -2,6 +2,7 @@ import * as THREE from '../lib/three/three.module.js';
 import { EffectComposer } from '../lib/three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from '../lib/three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from '../lib/three/addons/postprocessing/UnrealBloomPass.js';
+import { AfterimagePass } from '../lib/three/addons/postprocessing/AfterimagePass.js';
 
 const DEG2RAD = Math.PI / 180;
 const TEX_BASE = 'assets/textures/planets/';
@@ -31,8 +32,15 @@ const T_ICON_START = 2.0;
 const T_ICON_END = 3.6;
 const T_WORD_START = 3.3;
 const T_WORD_END = 4.4;
-const T_SETTLE = 4.7;
-const T_TOTAL = 5.0;
+const T_SETTLE = 4.5;
+// The real logo image fades in over the finished particle logo here, so the
+// animation ends on the actual logo rather than just aligned stars.
+const T_LOGO_IN = 4.4;
+const T_TOTAL = 4.4;
+// After T_TOTAL the scene keeps rendering (static, aligned with the real logo, see
+// animate) through the CSS crossfade, held perfectly still so it stays under
+// the fading-in image, then torn down once the fade is done.
+const FADE_TAIL = 1.3;
 
 // Single-movement camera: start close on Earth, nearly level with the
 // galactic plane; end at the exact distance/pan that frames the logo like
@@ -67,7 +75,7 @@ let canvasEl = null;
 let stageEl = null;
 let skipBtn = null;
 
-let renderer, composer, bloomPass, scene, camera, clock;
+let renderer, composer, bloomPass, afterimagePass, scene, camera, clock;
 
 const earth = {};
 const sun = {};
@@ -651,6 +659,16 @@ function updateScene(t, dt) {
         p.mesh.rotation.y += dt * p.spinSpeed;
     }
 
+
+    if (afterimagePass) {
+        // p = (t/T_ARRIVE)^2 means the camera is fastest right before T_ARRIVE,
+        // so the blur should persist through nearly the whole flight and only
+        // cut in the last instant, not fade out early where it's needed most.
+        const blurIn = smoothstep(remap(t, 0.5, 1.5));
+        const blurOut = 1 - smoothstep(remap(t, T_ARRIVE - 0.15, T_ARRIVE));
+        afterimagePass.uniforms['damp'].value = 0.78 * blurIn * blurOut;
+    }
+
     updateOpacities(t);
     updateMorph(t);
     updateCamera(t);
@@ -668,31 +686,52 @@ function onResize() {
     computeFinalFraming();
 }
 
+let fadeSceneTime = 0;
+let fadeStartElapsed = 0;
+
 function reachEnd() {
     if (finished) return;
     finished = true;
+    fadeStartElapsed = clock.elapsedTime;
     stageEl.classList.remove('active');
     skipBtn.classList.remove('visible');
-    document.body.classList.remove('cosmic-hide-content');
-    window.setTimeout(() => teardown(), 900);
+    document.body.classList.remove('cosmic-active');
+    document.body.classList.add('cosmic-show-content');
 }
 
 function animate() {
     if (disposed) return;
     const dt = Math.min(clock.getDelta(), 0.05);
     const elapsed = clock.elapsedTime;
-    if (skipRequested) {
-        updateScene(T_SETTLE + 0.01, dt);
+
+    if (finished) {
+        // Keep rendering the settled frame (no drift, so it stays aligned) through the CSS
+        // crossfade instead of freezing on the last frame, so the ending
+        // never reads as stuck; teardown lands right as the fade completes.
+        updateScene(fadeSceneTime, dt);
         composer.render();
-        reachEnd();
+        if (elapsed - fadeStartElapsed >= FADE_TAIL) { teardown(); return; }
+        raf = requestAnimationFrame(animate);
         return;
     }
+
+    if (skipRequested) {
+        fadeSceneTime = T_TOTAL + 0.01;
+        updateScene(fadeSceneTime, dt);
+        composer.render();
+        reachEnd();
+        raf = requestAnimationFrame(animate);
+        return;
+    }
+
     updateScene(elapsed, dt);
     composer.render();
 
+    if (elapsed >= T_LOGO_IN) document.body.classList.add('cosmic-logo-in');
+
     if (elapsed >= T_TOTAL) {
+        fadeSceneTime = elapsed;
         reachEnd();
-        return;
     }
     raf = requestAnimationFrame(animate);
 }
@@ -703,6 +742,8 @@ function teardown() {
     if (resizeObserver) resizeObserver.disconnect();
     window.removeEventListener('resize', onResize);
     try {
+        if (bloomPass) bloomPass.dispose();
+        if (afterimagePass) afterimagePass.dispose();
         scene.traverse((obj) => {
             if (obj.geometry) obj.geometry.dispose();
             if (obj.material) {
@@ -722,23 +763,32 @@ function teardown() {
     if (canvasEl && canvasEl.parentElement) canvasEl.remove();
 }
 
+// Any bail-out path (reduced motion, no WebGL, a build/runtime error) must
+// still get the visitor past the dim "loading" pulse and onto the real
+// static content - it must never leave them stuck on the loader.
+function revealFallback() {
+    if (window.__cosmicReveal) window.__cosmicReveal();
+    else document.body.classList.add('cosmic-show-content');
+}
+
 export async function init() {
     stageEl = document.getElementById('cosmicStage');
     canvasEl = document.getElementById('cosmicCanvas');
     skipBtn = document.getElementById('cosmicSkip');
-    if (!stageEl || !canvasEl) return;
+    if (!stageEl || !canvasEl) { revealFallback(); return; }
 
     const forceIntro = new URLSearchParams(window.location.search).has('intro');
     const reducedMotion = !forceIntro && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reducedMotion) { console.info('[cosmic-intro] skipped: prefers-reduced-motion is set'); return; }
-    if (!window.WebGLRenderingContext) { console.info('[cosmic-intro] skipped: no WebGLRenderingContext in this browser'); return; }
+    if (reducedMotion) { console.info('[cosmic-intro] skipped: prefers-reduced-motion is set'); revealFallback(); return; }
+    if (!window.WebGLRenderingContext) { console.info('[cosmic-intro] skipped: no WebGLRenderingContext in this browser'); revealFallback(); return; }
 
     let ctxTest;
     try {
         ctxTest = canvasEl.getContext('webgl2') || canvasEl.getContext('webgl');
-        if (!ctxTest) { console.info('[cosmic-intro] skipped: could not acquire a WebGL context'); return; }
+        if (!ctxTest) { console.info('[cosmic-intro] skipped: could not acquire a WebGL context'); revealFallback(); return; }
     } catch (e) {
         console.warn('[cosmic-intro] skipped: WebGL context creation threw', e);
+        revealFallback();
         return;
     }
 
@@ -748,6 +798,7 @@ export async function init() {
         renderer = new THREE.WebGLRenderer({ canvas: canvasEl, antialias: true, powerPreference: 'high-performance' });
     } catch (e) {
         console.warn('[cosmic-intro] skipped: WebGLRenderer creation failed', e);
+        revealFallback();
         return;
     }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -800,8 +851,14 @@ export async function init() {
     homeStarMarker = buildHomeStarMarker(galaxyRadius);
     scene.add(homeStarMarker);
 
-    composer = new EffectComposer(renderer);
+    // MSAA render target so the composer's output is antialiased (the
+    // WebGLRenderer's own antialias:true has no effect once post-processing
+    // routes through offscreen render targets).
+    const msaaTarget = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: 4 });
+    composer = new EffectComposer(renderer, msaaTarget);
     composer.addPass(new RenderPass(scene, camera));
+    afterimagePass = new AfterimagePass(0);
+    composer.addPass(afterimagePass);
     bloomPass = new UnrealBloomPass(new THREE.Vector2(1, 1), 1.15, 0.55, 0.15);
     composer.addPass(bloomPass);
 
@@ -813,7 +870,7 @@ export async function init() {
     skipBtn.addEventListener('click', () => { skipRequested = true; });
     skipBtn.classList.add('visible');
 
-    document.body.classList.add('cosmic-hide-content');
+    document.body.classList.add('cosmic-active');
     stageEl.classList.add('active');
 
     clock.start();

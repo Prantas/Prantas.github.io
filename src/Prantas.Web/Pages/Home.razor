@@ -9,6 +9,8 @@
     <button type="button" id="cosmicSkip" class="cosmic-skip">Skip intro</button>
 </div>
 
+<div class="cosmic-loader" aria-hidden="true"></div>
+
 <img id="mainLogo" src="assets/img/logo.2021.png" alt="Prantas Logo" />
 <div class="text-center">
     <h1>Coming soon</h1>
@@ -28,7 +30,16 @@
             }
             catch (JSException)
             {
-                // WebGL/module load failed - the static logo above stays visible as-is.
+                // Module import or init failed - fall back to the guaranteed
+                // reveal defined in index.html so the page never gets stuck
+                // showing only the loading pulse.
+                try
+                {
+                    await JS.InvokeVoidAsync("__cosmicReveal");
+                }
+                catch (JSException)
+                {
+                }
             }
         }
     }

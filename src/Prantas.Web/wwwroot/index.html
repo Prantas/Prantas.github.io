@@ -32,6 +32,23 @@
         <a href="." class="reload">Reload</a>
         <span class="dismiss">🗙</span>
     </div>
+    <script>
+        // The coming-soon page shows a dim pulsing logo as a loader while the
+        // cosmic intro animation loads, then either the animation or the
+        // crisp static logo takes over. This is the guaranteed fallback: if
+        // neither ever happens (WASM/module failure, dead network, a bug),
+        // don't leave the page stuck on the loader forever.
+        window.__cosmicReveal = function () {
+            document.body.classList.remove('cosmic-active');
+            document.body.classList.add('cosmic-show-content');
+        };
+        window.setTimeout(function () {
+            if (!document.body.classList.contains('cosmic-active') &&
+                !document.body.classList.contains('cosmic-show-content')) {
+                window.__cosmicReveal();
+            }
+        }, 8000);
+    </script>
     <script src="_framework/blazor.webassembly#[.{fingerprint}].js"></script>
 </body>
 
