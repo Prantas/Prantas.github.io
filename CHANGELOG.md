@@ -8,6 +8,23 @@ is set in `src/Prantas.Web/Prantas.Web.csproj` and exposed in the page
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-09-28
+
+### Added
+- Replaced the "Coming soon" splash with a two-sided landing page for Yanis
+  and Eftyxia, each with their own brands laid out as an interconnected
+  αστερισμοί-style constellation (WebGL) over a shared starfield - ambient
+  dust, flickering candle-suns, and a bridge line joining both sides into
+  one sky.
+- Each brand is a real, accessible link with a short description on hover;
+  hovering dollies the shared camera in on that star like approaching a sun,
+  with a tether line from every other star's label tracking its live
+  position (even off-screen) so the zoom never loses its footing.
+
+### Changed
+- The Prantas logo now floats directly in the shared starfield instead of
+  sitting on a separate header background.
+
 ## [0.2.0] - 2026-09-24
 
 ### Added
@@ -42,6 +59,7 @@ is set in `src/Prantas.Web/Prantas.Web.csproj` and exposed in the page
 ### Changed
 - Home page vertically centered.
 
-[Unreleased]: https://forge.filoxenio.org/Prantas/com.prantas/compare/0.2.0...develop
+[Unreleased]: https://forge.filoxenio.org/Prantas/com.prantas/compare/0.3.0...develop
+[0.3.0]: https://forge.filoxenio.org/Prantas/com.prantas/compare/0.2.0...0.3.0
 [0.2.0]: https://forge.filoxenio.org/Prantas/com.prantas/compare/0.1.0...0.2.0
 [0.1.0]: https://forge.filoxenio.org/Prantas/com.prantas/releases/tag/0.1.0

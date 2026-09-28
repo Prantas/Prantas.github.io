@@ -2,7 +2,7 @@
 @inject IJSRuntime JS
 @implements IAsyncDisposable
 
-<PageTitle>Prantas - Coming Soon</PageTitle>
+<PageTitle>Prantas</PageTitle>
 
 <div class="cosmic-stage" id="cosmicStage" aria-hidden="true">
     <canvas id="cosmicCanvas" class="cosmic-canvas"></canvas>
@@ -11,13 +11,50 @@
 
 <div class="cosmic-loader" aria-hidden="true"></div>
 
-<img id="mainLogo" src="assets/img/logo.2021.png" alt="Prantas Logo" />
-<div class="text-center">
-    <h1>Coming soon</h1>
+<div class="landing">
+    <canvas id="constellationCanvas" class="landing-split-canvas" aria-hidden="true"></canvas>
+    <svg class="landing-star-lines" aria-hidden="true"></svg>
+
+    <header class="landing-header">
+        <img id="mainLogo" src="assets/img/logo.2021.png" alt="Prantas Logo" />
+    </header>
+
+    <div class="landing-split">
+        <section class="landing-half landing-half--yanis">
+            <div class="landing-constellation" data-constellation="yanis">
+                <button type="button" class="landing-star" style="left:28%; top:36%" data-star="0">
+                    <span class="landing-star-label">YanisWrites</span>
+                    <span class="landing-star-info">Personal blog and essays on software, life and everything between.</span>
+                </button>
+                <button type="button" class="landing-star" style="left:68%; top:48%" data-star="1">
+                    <span class="landing-star-label">Filoxenio</span>
+                    <span class="landing-star-info">A hospitality-driven project, bringing warmth to every guest.</span>
+                </button>
+                <button type="button" class="landing-star" style="left:42%; top:68%" data-star="2">
+                    <span class="landing-star-label">Yet Another MoneyManagement App (YAMMA)</span>
+                    <span class="landing-star-info">A personal finance app for tracking spending and growing savings.</span>
+                </button>
+            </div>
+        </section>
+
+        <section class="landing-half landing-half--eftyxia">
+            <div class="landing-constellation" data-constellation="eftyxia">
+                <button type="button" class="landing-star" style="left:36%; top:42%" data-star="0">
+                    <span class="landing-star-label">eutu_xia</span>
+                    <span class="landing-star-info">Lifestyle and wellness content for a happier, healthier you.</span>
+                </button>
+                <button type="button" class="landing-star" style="left:64%; top:60%" data-star="1">
+                    <span class="landing-star-label">Physio</span>
+                    <span class="landing-star-info">One-on-one physiotherapy sessions for recovery and movement.</span>
+                </button>
+            </div>
+        </section>
+    </div>
 </div>
 
 @code {
-    private IJSObjectReference? _module;
+    private IJSObjectReference? _introModule;
+    private IJSObjectReference? _landingModule;
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
@@ -25,8 +62,8 @@
         {
             try
             {
-                _module = await JS.InvokeAsync<IJSObjectReference>("import", "./js/cosmic-intro.js");
-                await _module.InvokeVoidAsync("init");
+                _introModule = await JS.InvokeAsync<IJSObjectReference>("import", "./js/cosmic-intro.js");
+                await _introModule.InvokeVoidAsync("init");
             }
             catch (JSException)
             {
@@ -41,22 +78,46 @@
                 {
                 }
             }
+
+            try
+            {
+                _landingModule = await JS.InvokeAsync<IJSObjectReference>("import", "./js/split-landing.js");
+                await _landingModule.InvokeVoidAsync("init");
+            }
+            catch (JSException)
+            {
+                // The split-halves silhouettes are decorative; the page is
+                // fully usable without them if WebGL/module loading fails.
+            }
         }
     }
 
     public async ValueTask DisposeAsync()
     {
-        if (_module is not null)
+        if (_introModule is not null)
         {
             try
             {
-                await _module.InvokeVoidAsync("dispose");
+                await _introModule.InvokeVoidAsync("dispose");
             }
             catch (JSDisconnectedException)
             {
             }
 
-            await _module.DisposeAsync();
+            await _introModule.DisposeAsync();
+        }
+
+        if (_landingModule is not null)
+        {
+            try
+            {
+                await _landingModule.InvokeVoidAsync("dispose");
+            }
+            catch (JSDisconnectedException)
+            {
+            }
+
+            await _landingModule.DisposeAsync();
         }
     }
 }

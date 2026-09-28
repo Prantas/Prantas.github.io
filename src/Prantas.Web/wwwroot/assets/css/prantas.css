@@ -4,6 +4,8 @@
     --prantas-bg: rgba(33, 33, 33, 1);
     --prantas-fg: rgba(222, 222, 222, 1);
     --prantas-font: 'Ubuntu Mono', monospace;
+    --prantas-papaya: #ff8a00;
+    --prantas-petrol: #22c7d8;
     color-scheme: dark;
 }
 html, body{ margin: 0; padding: 0; width: 100%; height: 100%; }
@@ -24,33 +26,178 @@ body{
 .container-vertical{
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    width: 100%;
+    height: 100%;
 }
 #mainLogo{
-    width: 300px;
-    max-width: 80vw;
+    width: 140px;
+    max-width: 40vw;
     height: auto;
     opacity: 0;
     transition: opacity 1s ease;
 }
-.text-center{
-    text-align: center;
+.landing{
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    width: 100%;
+}
+/* Sits above the intro canvas (z-index 50) so the real content can fade in
+   over the finished particles - the animation ends ON the logo. */
+.landing{
+    position: relative;
+    z-index: 60;
+    overflow: hidden;
     opacity: 0;
     transition: opacity 1s ease;
 }
-/* Logo and text sit above the intro canvas (z-index 50) so the real image can
-   fade in over the finished particles - the animation ends ON the logo. */
-#mainLogo, .text-center{
-    position: relative;
-    z-index: 60;
-}
-/* No logo of any kind is shown until the intro has formed it (or the intro
-   is skipped/unavailable). */
+/* Nothing of the real page is shown until the intro has formed the logo (or
+   the intro is skipped/unavailable). */
+body.cosmic-logo-in .landing,
+body.cosmic-show-content .landing,
 body.cosmic-logo-in #mainLogo,
-body.cosmic-logo-in .text-center,
-body.cosmic-show-content #mainLogo,
-body.cosmic-show-content .text-center{
+body.cosmic-show-content #mainLogo{
     opacity: 1;
+}
+.landing-header{
+    display: flex;
+    justify-content: center;
+    padding: 1.25rem 0 0.5rem;
+    flex-shrink: 0;
+}
+.landing-split{
+    position: relative;
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: row;
+    min-height: 0;
+    overflow: hidden;
+    isolation: isolate;
+}
+/* One shared canvas behind the whole page (header included, so the logo
+   floats in the same starfield with no separate background box) - stars and
+   their connecting lines also need to be able to cross the Yanis/Eftyxia
+   boundary, which two separate per-half canvases couldn't do. */
+.landing-split-canvas{
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+/* The tether from each star's label to its actual (live, zoom-projected)
+   sun position - see updateStarLines() in split-landing.js. Sits above the
+   canvas but below the buttons/labels themselves. */
+.landing-star-lines{
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: visible;
+}
+.landing-star-line{
+    stroke-width: 1;
+    opacity: 0;
+    transition: opacity 0.3s ease, stroke-width 0.2s ease;
+}
+.landing-half{
+    position: relative;
+    flex: 1 1 50%;
+}
+.landing-half--yanis{ --half-accent: var(--prantas-papaya); }
+.landing-half--eftyxia{ --half-accent: var(--prantas-petrol); }
+.landing-half::before{
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--half-accent) 14%, transparent), transparent 70%);
+    pointer-events: none;
+}
+/* The constellation lives in the same absolutely-positioned percent-space
+   the WebGL layer uses for its stars/lines, so a star button always sits
+   exactly on its canvas point. */
+.landing-constellation{
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+}
+.landing-star{
+    position: absolute;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    background: transparent;
+    border: none;
+    padding: 0.75rem;
+    margin: -0.75rem;
+    cursor: pointer;
+    font-family: var(--prantas-font);
+    color: var(--prantas-fg);
+}
+.landing-star-label{
+    font-size: 0.85rem;
+    max-width: 11rem;
+    line-height: 1.3;
+    opacity: 0.8;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+    transition: opacity 0.2s ease, color 0.2s ease, text-shadow 0.2s ease;
+}
+.landing-star-info{
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translate(-50%, 4px);
+    width: max-content;
+    max-width: 12rem;
+    background: rgba(18, 18, 20, 0.92);
+    border: 1px solid color-mix(in srgb, var(--half-accent) 45%, transparent);
+    border-radius: 0.6rem;
+    padding: 0.55rem 0.75rem;
+    margin-bottom: 0.35rem;
+    font-size: 0.7rem;
+    line-height: 1.4;
+    color: var(--prantas-fg);
+    text-align: left;
+    text-shadow: none;
+    opacity: 0;
+    /* Deliberately NOT pointer-events:none - it sits outside the button's own
+       box (bottom:100%), and mouseenter/leave (and :hover) track the actual
+       hit-tested element's DOM ancestry, not geometric overlap with the
+       button. If this stays unhittable, moving the pointer from the dot up
+       into the card falls through to whatever is behind it, which isn't a
+       descendant of the button, and the button's hover/focus - and the WebGL
+       zoom it drives - drops right as the user reaches for it. Making it
+       hittable keeps it a real descendant hit target, so hover holds.
+       visibility switches with opacity so it can't eat clicks while hidden. */
+    visibility: hidden;
+    transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
+    z-index: 3;
+}
+.landing-star:hover .landing-star-label,
+.landing-star:focus-visible .landing-star-label{
+    opacity: 1;
+    color: #fff;
+    text-shadow: 0 0 10px color-mix(in srgb, var(--half-accent) 60%, transparent);
+}
+.landing-star:hover .landing-star-info,
+.landing-star:focus-visible .landing-star-info{
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+}
+.landing-star:focus-visible{
+    outline: none;
+}
+@media (max-width: 720px){
+    .landing-split{ flex-direction: column; }
+    .landing-half{ flex-basis: 50%; }
+    .landing-star-label{ font-size: 0.75rem; max-width: 8rem; }
 }
 /* Neutral loader (deliberately not the logo) shown until the intro is ready. */
 .cosmic-loader{
