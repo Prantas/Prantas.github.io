@@ -13,8 +13,22 @@ is set in `src/Prantas.Web/Prantas.Web.csproj` and exposed in the page
 ### Added
 - "Σε Απλά Ελληνικά" venture (coming soon): Greek-only explainers, courses and a
   learning community.
+- The footer shows the current version (v0.6.0) and links to its release page on
+  Forgejo. The version is read from the built app, so it always matches
+  `Prantas.Web.csproj`.
+- New favicon set from the Prantas mark: `favicon.svg`, 16 and 32 px PNGs,
+  `favicon.ico`, a 180 px Apple touch icon and 192/512 px icons for the web app
+  manifest.
 
 ### Changed
+- Prantas is described as an initiative rather than a small studio (hero line
+  and page description).
+- The footer reads "Made with a heart in Greece" (English and Greek) instead of
+  "Made with care and a little mischief", with a small animated heart.
+- Copy updates: new About heading ("Two people, a wealth of creations"), reworded
+  Greek venture intro and About text, and updated venture tags (eutu_xia and
+  Yanis Uncut are "Social Networks", Filoxenio is "Initiative", YanisWrites is
+  "Συγγραφή" in Greek).
 - The ventures grid stretches a partly filled last row, so two leftover cards
   share it equally.
 
@@ -24,6 +38,8 @@ is set in `src/Prantas.Web/Prantas.Web.csproj` and exposed in the page
   `overflow-x: hidden`. Overflow is now clipped on `html`, `body` and `main`.
 - The hero headline's minimum size is smaller, so long Greek words fit on narrow
   phones.
+- The web app manifest pointed at icon files that did not exist and had an empty
+  name; it now references the real icons and is named "Prantas".
 
 ## [0.5.0] - 2026-10-12
 

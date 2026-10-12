@@ -1,17 +1,7 @@
 @inherits LayoutComponentBase
 
 <HeadContent>
-    <meta name="app-version" content="@AppVersion" />
+    <meta name="app-version" content="@AppInfo.Version" />
 </HeadContent>
 
 @Body
-
-@code {
-    // InformationalVersion carries a "+<commit>" suffix; the meta tag only wants the version.
-    private static readonly string AppVersion =
-        (typeof(MainLayout).Assembly
-            .GetCustomAttributes(typeof(System.Reflection.AssemblyInformationalVersionAttribute), false)
-            .OfType<System.Reflection.AssemblyInformationalVersionAttribute>()
-            .FirstOrDefault()?.InformationalVersion ?? "unknown")
-        .Split('+')[0];
-}
