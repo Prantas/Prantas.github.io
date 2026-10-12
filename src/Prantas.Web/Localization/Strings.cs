@@ -39,8 +39,8 @@ internal static class Strings
         ["hero.sticker1"] = ("Est. 2021", "Από το 2021"),
         ["hero.sticker2"] = ("{0} ventures, 2 siblings", "{0} έργα, 2 αδέλφια"),
         ["marquee"] = (
-            "Software|Open source|Federation|Wellness|Writing|Movement|Money",
-            "Λογισμικό|Ανοιχτός κώδικας|Ομοσπονδία|Ευεξία|Γραφή|Κίνηση|Χρήματα"),
+            "Software|Open source|Federation|Learning|Wellness|Writing|Movement|Money",
+            "Λογισμικό|Ανοιχτός κώδικας|Ομοσπονδία|Μάθηση|Ευεξία|Γραφή|Κίνηση|Χρήματα"),
 
         // what we do
         ["what.eyebrow"] = ("What we do", "Τι κάνουμε"),
@@ -88,6 +88,10 @@ internal static class Strings
         ["v.yamma.text"] = (
             "Yet Another MoneyManagement App. Tracks spending and helps savings grow.",
             "Yet Another MoneyManagement App. Καταγράφει τα έξοδα και βοηθά τις αποταμιεύσεις να μεγαλώνουν."),
+        ["v.sap.tag"] = ("Learning", "Μάθηση"),
+        ["v.sap.text"] = (
+            "Big ideas explained simply: animated videos and courses in Greek, and a community to learn together. Greek only.",
+            "Μεγάλες ιδέες, εξηγημένες απλά: animated βίντεο και μαθήματα στα ελληνικά, και μια κοινότητα για να μαθαίνουμε μαζί."),
         ["v.id.tag"] = ("Identity", "Ταυτότητα"),
         ["v.id.text"] = (
             "One secure sign-in for every Prantas venture. Create your account once and use it everywhere. Not open to the public yet.",

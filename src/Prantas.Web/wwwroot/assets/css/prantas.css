@@ -167,7 +167,8 @@ a { color: inherit; }
 .venture--pink { background: var(--pink); color: #fff; }
 .venture--lime { background: var(--lime); }
 
-.ventures { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+.ventures { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1.5rem; }
+.venture { grid-column: span 2; }
 .venture { padding: 1.75rem; display: flex; flex-direction: column; gap: 0.75rem; min-height: 15rem; }
 .venture h3 { font-size: 2rem; }
 .venture-tag { align-self: flex-start; padding: 0.15rem 0.8rem; border: 2px solid currentColor; border-radius: 999px; font-size: 0.8rem; font-weight: 600; }
@@ -260,6 +261,7 @@ a.venture-go:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(
     .marquee-dup { display: none; }
 }
 
-/* An odd venture count leaves one card alone on the last row; let it span the row. */
+/* A partly filled last row stretches its cards: one card spans the row, two split it. */
 .venture:last-child:nth-child(3n + 1) { grid-column: 1 / -1; min-height: 0; }
-@media (max-width: 860px) { .venture:last-child:nth-child(3n + 1) { grid-column: auto; } }
+.venture:nth-last-child(2):nth-child(3n + 1), .venture:last-child:nth-child(3n + 2) { grid-column: span 3; min-height: 0; }
+@media (max-width: 860px) { .venture, .venture:last-child:nth-child(3n + 1), .venture:nth-last-child(2):nth-child(3n + 1), .venture:last-child:nth-child(3n + 2) { grid-column: auto; } }

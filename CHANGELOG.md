@@ -8,6 +8,14 @@ is set in `src/Prantas.Web/Prantas.Web.csproj` and exposed in the page
 
 ## [Unreleased]
 
+### Added
+- "Σε Απλά Ελληνικά" venture (coming soon): Greek-only explainers, courses and a
+  learning community.
+
+### Changed
+- The ventures grid stretches a partly filled last row, so two leftover cards
+  share it equally.
+
 ## [0.5.0] - 2026-10-12
 
 ### Added
