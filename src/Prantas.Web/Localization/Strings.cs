@@ -11,8 +11,8 @@ internal static class Strings
         // page / chrome
         ["page.title"] = ("Prantas - Serious work, unserious fun", "Prantas - Σοβαρή δουλειά, χωρίς σοβαροφάνεια"),
         ["page.description"] = (
-            "Prantas is a small studio building software, open platforms and wellbeing projects with craft, warmth and a sense of humour.",
-            "Η Prantas είναι ένα μικρό στούντιο που φτιάχνει λογισμικό, ανοιχτές πλατφόρμες και έργα ευεξίας με μεράκι, ζεστασιά και χιούμορ."),
+            "Prantas is an initiative bringing together software, open platforms and wellbeing projects, built with craft, warmth and a sense of humour.",
+            "Η Prantas είναι μια πρωτοβουλία που φέρνει μαζί λογισμικό, ανοιχτές πλατφόρμες και έργα ευεξίας, φτιαγμένα με μεράκι, ζεστασιά και χιούμορ."),
         ["skip"] = ("Skip to content", "Μετάβαση στο περιεχόμενο"),
         ["nav.home"] = ("Prantas home", "Prantas, αρχική"),
         ["nav.label"] = ("Primary", "Κύριο μενού"),
@@ -26,7 +26,7 @@ internal static class Strings
         ["lang.label"] = ("Switch language to Greek", "Αλλαγή γλώσσας σε αγγλικά"),
 
         // hero
-        ["hero.eyebrow"] = ("A small studio with big appetites", "Ένα μικρό στούντιο με μεγάλες ορέξεις"),
+        ["hero.eyebrow"] = ("An initiative with big appetites", "Μια πρωτοβουλία με μεγάλες ορέξεις"),
         ["hero.title"] = ("We make things that are", "Φτιάχνουμε πράγματα που είναι"),
         ["hero.w1"] = ("useful", "χρήσιμα"),
         ["hero.w2"] = ("delightful", "απολαυστικά"),
@@ -39,8 +39,8 @@ internal static class Strings
         ["hero.sticker1"] = ("Est. 2021", "Από το 2021"),
         ["hero.sticker2"] = ("{0} ventures, 2 siblings", "{0} έργα, 2 αδέλφια"),
         ["marquee"] = (
-            "Software|Open source|Federation|Wellness|Writing|Movement|Money",
-            "Λογισμικό|Ανοιχτός κώδικας|Ομοσπονδία|Ευεξία|Γραφή|Κίνηση|Χρήματα"),
+            "Software|Open source|Federation|Learning|Wellness|Writing|Movement|Money",
+            "Λογισμικό|Ανοιχτός κώδικας|Ομοσπονδία|Μάθηση|Ευεξία|Γραφή|Κίνηση|Χρήματα"),
 
         // what we do
         ["what.eyebrow"] = ("What we do", "Τι κάνουμε"),
@@ -60,34 +60,38 @@ internal static class Strings
 
         // ventures
         ["ventures.eyebrow"] = ("Ventures", "Τα έργα μας"),
-        ["ventures.title"] = ("The family business, literally", "Οικογενειακή επιχείρηση, κυριολεκτικά"),
+        ["ventures.title"] = ("The family business, literally", "Η οικογενειακή μας επιχείρηση, κυριολεκτικά"),
         ["ventures.sub"] = (
             "Each venture runs on its own, with its own personality. Pick a favourite.",
-            "Κάθε έργο τρέχει μόνο του, με τη δική του προσωπικότητα. Διαλέξτε αγαπημένο."),
+            "Κάθε έργο είναι αυτόνομο, με τη δική του προσωπικότητα. Διαλέξτε το αγαπημένο σας."),
         ["ventures.soon"] = ("Coming soon", "Σύντομα"),
         ["ventures.visit"] = ("Visit {0} (opens in a new tab)", "Επίσκεψη στο {0} (ανοίγει σε νέα καρτέλα)"),
         ["ventures.soonLabel"] = ("{0} is coming soon", "Το {0} έρχεται σύντομα"),
         ["owner.yanis"] = ("with Yanis", "με τον Γιάννη"),
         ["owner.eftichia"] = ("with Eftichia", "με την Ευτυχία"),
         ["owner.prantas"] = ("by Prantas", "από την Prantas"),
-        ["v.eutuxia.tag"] = ("Lifestyle", "Τρόπος ζωής"),
+        ["v.eutuxia.tag"] = ("Social Networks", "Κοινωνικά Δίκτυα"),
         ["v.eutuxia.text"] = ("Lifestyle and wellness content for a happier, healthier you.", "Περιεχόμενο lifestyle και ευεξίας για πιο χαρούμενη και υγιή ζωή."),
-        ["v.yaniswrites.tag"] = ("Writing", "Γραφή"),
+        ["v.yaniswrites.tag"] = ("Writing", "Συγγραφή"),
         ["v.yaniswrites.text"] = (
             "Personal blog and essays on software, life and everything between.",
             "Προσωπικό blog και δοκίμια για το λογισμικό, τη ζωή και ό,τι υπάρχει ανάμεσα."),
-        ["v.uncut.tag"] = ("Photography", "Φωτογραφία"),
+        ["v.uncut.tag"] = ("Social Networks", "Κοινωνικά Δίκτυα"),
         ["v.uncut.text"] = (
             "Behind the scenes and everyday photography, straight from Instagram.",
             "Παρασκήνιο και καθημερινή φωτογραφία, κατευθείαν από το Instagram."),
-        ["v.filoxenio.tag"] = ("Open source", "Ανοιχτός κώδικας"),
+        ["v.filoxenio.tag"] = ("Initiative", "Πρωτοβουλία"),
         ["v.filoxenio.text"] = (
             "Think WordPress, but federated and effortless to install. Free open source software at filoxenio.org, with a commercial offering at filoxenio.com.",
-            "Σκεφτείτε WordPress, αλλά ομοσπονδιακό και απίστευτα εύκολο στην εγκατάσταση. Δωρεάν λογισμικό ανοιχτού κώδικα στο filoxenio.org και εμπορική προσφορά στο filoxenio.com."),
+            "Σκεφτείτε WordPress, αλλά federated και απίστευτα εύκολο στην εγκατάσταση. Δωρεάν λογισμικό ανοιχτού κώδικα στο filoxenio.org και εμπορική προσφορά στο filoxenio.com."),
         ["v.yamma.tag"] = ("Software", "Λογισμικό"),
         ["v.yamma.text"] = (
             "Yet Another MoneyManagement App. Tracks spending and helps savings grow.",
             "Yet Another MoneyManagement App. Καταγράφει τα έξοδα και βοηθά τις αποταμιεύσεις να μεγαλώνουν."),
+        ["v.sap.tag"] = ("Learning", "Μάθηση"),
+        ["v.sap.text"] = (
+            "Big ideas explained simply: animated videos and courses in Greek, and a community to learn together. Greek only.",
+            "Μεγάλες ιδέες, εξηγημένες απλά: animated βίντεο και μαθήματα στα ελληνικά, και μια κοινότητα για να μαθαίνουμε μαζί."),
         ["v.id.tag"] = ("Identity", "Ταυτότητα"),
         ["v.id.text"] = (
             "One secure sign-in for every Prantas venture. Create your account once and use it everywhere. Not open to the public yet.",
@@ -125,10 +129,10 @@ internal static class Strings
 
         // about
         ["about.eyebrow"] = ("About", "Σχετικά"),
-        ["about.title"] = ("Two people, one sky full of projects", "Δύο άνθρωποι, ένας ουρανός γεμάτος έργα"),
+        ["about.title"] = ("Two people, a wealth of creations", "Δύο άνθρωποι, μια πληθώρα δημιουργημάτων"),
         ["about.p1"] = (
             "Prantas started as a place to keep a growing pile of ideas in one spot. Yanis builds software and writes about it. Eftichia looks after bodies and minds, online and in person. Together, as brother and sister, we run projects that share a belief: good work does not have to be joyless.",
-            "Η Prantas ξεκίνησε ως ένας χώρος για να μαζεύουμε σε ένα μέρος έναν σωρό από ιδέες. Ο Γιάννης φτιάχνει λογισμικό και γράφει γι’ αυτό. Η Ευτυχία φροντίζει σώματα και μυαλά, online και δια ζώσης. Μαζί, ως αδελφός και αδελφή, τρέχουμε έργα που μοιράζονται μια πεποίθηση: η καλή δουλειά δεν χρειάζεται να είναι άκεφη."),
+            "Η Prantas ξεκίνησε ως ένας χώρος για να μαζεύουμε σε ένα μέρος έναν σωρό από ιδέες. Ο Γιάννης φτιάχνει λογισμικό και γράφει γι’ αυτό. Η Ευτυχία φροντίζει σώματα και μυαλά, online και δια ζώσης. Μαζί, ως αδελφός και αδελφή, τρέχουμε έργα που μοιράζονται μια πεποίθηση: η καλή δουλειά δεν χρειάζεται να είναι χωρίς ευχαρίστηση."),
         ["about.p2"] = (
             "We stay small on purpose. It keeps us close to the people we serve and lets us say yes to the interesting things.",
             "Μένουμε μικροί επίτηδες. Έτσι μένουμε κοντά στους ανθρώπους που υπηρετούμε και λέμε ναι στα ενδιαφέροντα πράγματα."),
@@ -136,9 +140,11 @@ internal static class Strings
         // contact + footer
         ["cta.title"] = ("Got an idea, a question, or a very good joke?", "Έχετε μια ιδέα, μια ερώτηση ή ένα πολύ καλό αστείο;"),
         ["cta.text"] = ("We read everything and reply to most of it.", "Τα διαβάζουμε όλα και απαντάμε στα περισσότερα."),
-        ["footer.text"] = (
-            "© 2021-{0} Prantas. Made with care and a little mischief.",
-            "© 2021-{0} Prantas. Φτιαγμένο με φροντίδα και λίγη σκανδαλιά."),
+        ["footer.copy"] = ("© 2021-{0} Prantas.", "© 2021-{0} Prantas."),
+        ["footer.made"] = ("Made with", "Φτιαγμένο με"),
+        ["footer.love"] = ("love", "αγάπη"),
+        ["footer.in"] = ("in Greece", "στην Ελλάδα"),
+        ["footer.version"] = ("Version {0} release notes (opens in a new tab)", "Σημειώσεις έκδοσης {0} (ανοίγει σε νέα καρτέλα)"),
 
         // 404
         ["nf.title"] = ("Prantas - Lost in space", "Prantas - Χαμένοι στο διάστημα"),
