@@ -18,6 +18,13 @@ is set in `src/Prantas.Web/Prantas.Web.csproj` and exposed in the page
 - The ventures grid stretches a partly filled last row, so two leftover cards
   share it equally.
 
+### Fixed
+- Horizontal scrolling on iPhone and iPad: the decorative blobs and the ribbon
+  stuck out past the screen edge, which iOS Safari does not hide with
+  `overflow-x: hidden`. Overflow is now clipped on `html`, `body` and `main`.
+- The hero headline's minimum size is smaller, so long Greek words fit on narrow
+  phones.
+
 ## [0.5.0] - 2026-10-12
 
 ### Added
