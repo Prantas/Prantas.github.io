@@ -8,6 +8,8 @@ is set in `src/Prantas.Web/Prantas.Web.csproj` and exposed in the page
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-10-12
+
 ### Added
 - "Σε Απλά Ελληνικά" venture (coming soon): Greek-only explainers, courses and a
   learning community.
@@ -93,7 +95,8 @@ is set in `src/Prantas.Web/Prantas.Web.csproj` and exposed in the page
 ### Changed
 - Home page vertically centered.
 
-[Unreleased]: https://forge.filoxenio.org/Prantas/com.prantas/compare/0.5.0...develop
+[Unreleased]: https://forge.filoxenio.org/Prantas/com.prantas/compare/0.6.0...develop
+[0.6.0]: https://forge.filoxenio.org/Prantas/com.prantas/compare/0.5.0...0.6.0
 [0.5.0]: https://forge.filoxenio.org/Prantas/com.prantas/compare/0.4.0...0.5.0
 [0.4.0]: https://forge.filoxenio.org/Prantas/com.prantas/compare/0.3.0...0.4.0
 [0.3.0]: https://forge.filoxenio.org/Prantas/com.prantas/compare/0.2.0...0.3.0
