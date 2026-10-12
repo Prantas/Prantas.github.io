@@ -8,6 +8,18 @@ is set in `src/Prantas.Web/Prantas.Web.csproj` and exposed in the page
 
 ## [Unreleased]
 
+### Added
+- New corporate home page: playful colour palette, rotating headline, scrolling
+  ribbon, services, ventures, principles, about and contact sections.
+- Ventures grid with a link or "Coming soon" button per venture: eutu_xia,
+  YanisWrites, Yanis Uncut, Filoxenio, YAMMA, Physio and Prantas ID.
+- English and Greek translations with a language toggle; defaults to the
+  browser language and remembers the visitor's choice.
+
+### Removed
+- The WebGL cosmic intro, constellation landing page, three.js and planet
+  textures.
+
 ## [0.3.0] - 2026-09-28
 
 ### Added
