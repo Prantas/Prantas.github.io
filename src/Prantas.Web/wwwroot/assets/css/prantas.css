@@ -47,13 +47,6 @@ a { color: inherit; }
     box-shadow: 4px 4px 0 var(--ink);
 }
 .nav-brand { display: flex; align-items: center; gap: 0.6rem; font-family: var(--display); font-weight: 800; font-size: 1.3rem; text-decoration: none; }
-.nav-mark {
-    width: 1.8rem; height: 1.8rem; background: var(--papaya);
-    -webkit-mask: url('../img/logo.2021.png') center / contain no-repeat;
-    mask: url('../img/logo.2021.png') center / contain no-repeat;
-    transition: transform 0.6s cubic-bezier(.3,1.6,.5,1);
-}
-.nav-brand:hover .nav-mark { transform: rotate(180deg); }
 .nav-actions { display: flex; align-items: center; gap: 0.6rem; }
 .lang-toggle { font: inherit; font-weight: 700; font-size: 0.85rem; letter-spacing: 0.05em; padding: 0.45rem 0.8rem; border-radius: 999px; background: transparent; color: var(--ink); border: 2px solid var(--ink); cursor: pointer; transition: background 0.15s; }
 .lang-toggle:hover { background: var(--petrol); }
@@ -62,6 +55,34 @@ a { color: inherit; }
 .nav-links a::after { content: ''; position: absolute; left: 0; right: 0; bottom: -4px; height: 3px; border-radius: 3px; background: var(--petrol); transform: scaleX(0); transition: transform 0.25s; }
 .nav-links a:hover::after { transform: scaleX(1); }
 
+
+/* ---------- animated nav logo ---------- */
+.logo-mark { width: 2.7rem; height: 2.7rem; flex: none; display: block; overflow: visible; transition: transform 0.35s cubic-bezier(.3, 1.6, .5, 1); }
+.lm-swirl, .lm-spark { transform-box: view-box; transform-origin: 256px 256px; }
+.lm-spark { transform-origin: center; transform-box: fill-box; }
+.lm-earth { transform-box: view-box; transform-origin: 258px 292px; }
+.lm-moon { transform-box: view-box; transform-origin: 258px 292px; }
+
+/* Hover / keyboard focus: the mark "waits for action" - it tilts up, the swirl sways, Earth bobs, the Moon rocks, sparkles twinkle. */
+.nav-brand:hover .logo-mark, .nav-brand:focus-visible .logo-mark { transform: rotate(-6deg) scale(1.12); }
+.nav-brand:hover .lm-swirl, .nav-brand:focus-visible .lm-swirl { animation: lm-sway 2.2s ease-in-out infinite; }
+.nav-brand:hover .lm-earth, .nav-brand:focus-visible .lm-earth { animation: lm-bob 1.4s ease-in-out infinite; }
+.nav-brand:hover .lm-moon, .nav-brand:focus-visible .lm-moon { animation: lm-rock 1.4s ease-in-out infinite; }
+.nav-brand:hover .lm-spark, .nav-brand:focus-visible .lm-spark { animation: lm-twinkle 1.1s ease-in-out infinite; }
+.nav-brand:hover .lm-spark--b, .nav-brand:focus-visible .lm-spark--b { animation-delay: -0.5s; }
+@keyframes lm-sway { 0%, 100% { rotate: 0deg; } 50% { rotate: 14deg; } }
+@keyframes lm-bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -9px; } }
+@keyframes lm-rock { 0%, 100% { rotate: -22deg; } 50% { rotate: 26deg; } }
+@keyframes lm-twinkle { 0%, 100% { scale: 0.5; opacity: 0.5; } 50% { scale: 1.25; opacity: 1; } }
+
+/* Press, then click (site.js adds .logo-pop): squash, spring up, swirl does a full spin, Earth boings. */
+.nav-brand:active .logo-mark { transform: scale(0.86); transition-duration: 0.1s; }
+.nav-brand.logo-pop .logo-mark { animation: lm-pop 0.7s cubic-bezier(.3, 1.4, .5, 1); }
+.nav-brand.logo-pop .lm-swirl { animation: lm-spin 0.85s cubic-bezier(.2, .9, .2, 1); }
+.nav-brand.logo-pop .lm-earth { animation: lm-boing 0.7s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes lm-pop { 0% { scale: 0.86; } 35% { scale: 1.22; rotate: 8deg; } 70% { scale: 0.96; rotate: -4deg; } 100% { scale: 1; rotate: 0deg; } }
+@keyframes lm-spin { from { rotate: 0deg; } to { rotate: 360deg; } }
+@keyframes lm-boing { 0% { scale: 1; } 30% { scale: 1.5; translate: 0 -10px; } 60% { scale: 0.85; } 100% { scale: 1; translate: 0 0; } }
 /* ---------- buttons ---------- */
 .btn {
     display: inline-block; padding: 0.85rem 1.6rem; border-radius: 999px;
