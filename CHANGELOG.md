@@ -8,6 +8,18 @@ is set in `src/Prantas.Web/Prantas.Web.csproj` and exposed in the page
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-10-12
+
+### Added
+- New Prantas logo: the original swirl, traced to vector, in a night-sky circle
+  with Earth and Moon (`logo-universe.svg`), a lockup with the wordmark in
+  Bricolage Grotesque outlines (`logo-universe-lockup.svg`) and a 1024x1024
+  transparent PNG (`logo-universe-1024.png`).
+- The navbar shows the new mark next to the "Prantas" text. On hover or focus it
+  animates (swirl sways, Earth bobs, Moon rocks, sparkles twinkle); on click it
+  squashes, springs up, spins the swirl and scrolls to the top. Animations are
+  skipped for `prefers-reduced-motion`.
+
 ## [0.4.0] - 2026-10-12
 
 ### Added
@@ -73,7 +85,8 @@ is set in `src/Prantas.Web/Prantas.Web.csproj` and exposed in the page
 ### Changed
 - Home page vertically centered.
 
-[Unreleased]: https://forge.filoxenio.org/Prantas/com.prantas/compare/0.4.0...develop
+[Unreleased]: https://forge.filoxenio.org/Prantas/com.prantas/compare/0.5.0...develop
+[0.5.0]: https://forge.filoxenio.org/Prantas/com.prantas/compare/0.4.0...0.5.0
 [0.4.0]: https://forge.filoxenio.org/Prantas/com.prantas/compare/0.3.0...0.4.0
 [0.3.0]: https://forge.filoxenio.org/Prantas/com.prantas/compare/0.2.0...0.3.0
 [0.2.0]: https://forge.filoxenio.org/Prantas/com.prantas/compare/0.1.0...0.2.0
