@@ -1,16 +1,13 @@
 # Prantas
 
-Source for [prantas.com](https://prantas.com): a Blazor WebAssembly "Coming soon"
-page with a WebGL intro animation. The camera pulls away from Earth, through the
-solar system, to a galaxy that morphs into the Prantas logo, then crossfades into
-the real page.
+Source for [prantas.com](https://prantas.com): a Blazor WebAssembly corporate
+site for Prantas and its ventures, in English and Greek.
 
 See [CHANGELOG.md](CHANGELOG.md) for release history.
 
 ## Requirements
 
 - .NET SDK 10 (see [global.json](global.json))
-- A browser with WebGL 2 (the site falls back to the static logo without it)
 
 ## Run locally
 
@@ -28,22 +25,17 @@ dotnet build Prantas.slnx -c Release
 dotnet publish src/Prantas.Web/Prantas.Web.csproj -c Release -o publish
 ```
 
-## The intro animation
+## Languages
 
-The animation lives in [src/Prantas.Web/wwwroot/js/cosmic-intro.js](src/Prantas.Web/wwwroot/js/cosmic-intro.js)
-and is started from [Home.razor](src/Prantas.Web/Pages/Home.razor). It is a
-progressive enhancement: the page never depends on it.
+The site is available in English and Greek. All copy lives in
+[Strings.cs](src/Prantas.Web/Localization/Strings.cs) as keyed (English, Greek)
+pairs. The first visit follows the browser language (Greek if preferred, English
+otherwise); the nav toggle switches it and the choice is remembered in
+`localStorage`. To add or change text, edit both columns of the entry.
 
-- Skipped entirely when the OS reports `prefers-reduced-motion`, when WebGL is
-  unavailable, or on any init failure. The static logo is shown instead.
-- Append `?intro=force` to the URL to play it despite reduced-motion (handy for testing).
-- The "Skip intro" button jumps to the end.
-- three.js and its post-processing addons are vendored in `wwwroot/lib/three`
-  (no CDN); Earth/Moon textures are in `wwwroot/assets/textures`. The addon files
-  are patched to import three.js by relative path.
-- The logo particles are sampled from `assets/img/logo.2021.png`, and the camera's
-  final framing is measured from the real `#mainLogo` element so the particle logo
-  lands exactly on the page logo.
+Scroll reveals and card tilt are a progressive enhancement in
+[site.js](src/Prantas.Web/wwwroot/js/site.js) and are skipped for
+`prefers-reduced-motion`.
 
 ## Project layout
 
