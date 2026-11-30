@@ -1,0 +1,240 @@
+@page "/"
+@inject IJSRuntime JS
+@inject Localizer L
+@implements IAsyncDisposable
+
+<PageTitle>@L["page.title"]</PageTitle>
+
+<HeadContent>
+    <meta name="description" content="@L["page.description"]" />
+</HeadContent>
+
+<a class="skip-link" href="#main">@L["skip"]</a>
+
+<header class="nav">
+    <a class="nav-brand" href="" aria-label="@L["nav.home"]">
+        <LogoMark />
+        <span>Prantas</span>
+    </a>
+    <nav class="nav-links" aria-label="@L["nav.label"]">
+        <a href="#what">@L["nav.what"]</a>
+        <a href="#ventures">@L["nav.ventures"]</a>
+        <a href="#how">@L["nav.how"]</a>
+        <a href="#about">@L["nav.about"]</a>
+    </nav>
+    <div class="nav-actions">
+        <button type="button" class="lang-toggle" lang="@L.OtherLang" aria-label="@L["lang.label"]" @onclick="() => L.SetAsync(L.OtherLang)">@L["lang.button"]</button>
+        <a class="btn btn--small" href="#contact">@L["nav.hello"]</a>
+    </div>
+</header>
+
+<main id="main">
+    <section class="hero">
+        <div class="blob blob--papaya" aria-hidden="true"></div>
+        <div class="blob blob--petrol" aria-hidden="true"></div>
+        <div class="blob blob--violet" aria-hidden="true"></div>
+
+        <p class="eyebrow reveal">@L["hero.eyebrow"]</p>
+        <h1 class="hero-title reveal">
+            @L["hero.title"]
+            <span class="swap"><span class="swap-word swap-a">@L["hero.w1"]</span><span class="swap-word swap-b">@L["hero.w2"]</span><span class="swap-word swap-c">@L["hero.w3"]</span></span>
+        </h1>
+        <p class="hero-lede reveal">@L["hero.lede"]</p>
+        <div class="hero-actions reveal">
+            <a class="btn" href="#ventures">@L["hero.cta1"]</a>
+            <a class="btn btn--ghost" href="#contact">@L["hero.cta2"]</a>
+        </div>
+
+        <div class="sticker sticker--one" aria-hidden="true">@L["hero.sticker1"]</div>
+        <div class="sticker sticker--two" aria-hidden="true">@L.Format("hero.sticker2", Ventures.Length)</div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+            @* The scroll loop needs the second half to repeat the first, so it is two passes of
+               [in order, shifted]. Reduced-motion shows pass one only: two rows, different order. *@
+            @{
+                var words = L["marquee"].Split('|');
+                var shifted = words.Skip(3).Concat(words.Take(3)).ToArray();
+            }
+            @for (var pass = 0; pass < 2; pass++)
+            {
+                @foreach (var set in new[] { words, shifted })
+                {
+                    <div class="marquee-set @(pass == 1 ? "marquee-dup" : null)">
+                        @foreach (var word in set)
+                        {
+                            <span>@word</span><i></i>
+                        }
+                    </div>
+                }
+            }
+        </div>
+    </div>
+
+    <section id="what" class="section">
+        <div class="section-head reveal">
+            <p class="eyebrow">@L["what.eyebrow"]</p>
+            <h2>@L["what.title"]</h2>
+        </div>
+        <div class="grid grid--3">
+            @foreach (var s in Services)
+            {
+                <article class="card card--@s.Color reveal">
+                    <span class="card-icon" aria-hidden="true">@s.Icon</span>
+                    <h3>@L[$"svc.{s.Key}.title"]</h3>
+                    <p>@L[$"svc.{s.Key}.text"]</p>
+                </article>
+            }
+        </div>
+    </section>
+
+    <section id="ventures" class="section section--tint">
+        <div class="section-head reveal">
+            <p class="eyebrow">@L["ventures.eyebrow"]</p>
+            <h2>@L["ventures.title"]</h2>
+            <p class="section-sub">@L["ventures.sub"]</p>
+        </div>
+        <div class="ventures">
+            @foreach (var v in Ventures)
+            {
+                <article class="venture venture--@v.Color reveal">
+                    <span class="venture-tag">@L[$"v.{v.Key}.tag"]</span>
+                    <h3>@v.Name</h3>
+                    <p>@L[$"v.{v.Key}.text"]</p>
+                    <div class="venture-foot">
+                        <span class="venture-owner">@L[$"owner.{v.Owner}"]</span>
+                        @if (v.Url is not null)
+                        {
+                            <a class="venture-go" href="@v.Url" target="_blank" rel="noopener noreferrer" aria-label="@L.Format("ventures.visit", v.Name)">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+                            </a>
+                        }
+                        else
+                        {
+                            <span class="venture-soon">@L["ventures.soon"]</span>
+                            <button type="button" class="venture-go" disabled aria-label="@L.Format("ventures.soonLabel", v.Name)">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+                            </button>
+                        }
+                    </div>
+                </article>
+            }
+        </div>
+    </section>
+
+    <section id="how" class="section">
+        <div class="section-head reveal">
+            <p class="eyebrow">@L["how.eyebrow"]</p>
+            <h2>@L["how.title"]</h2>
+        </div>
+        <ol class="principles">
+            @for (var i = 1; i <= 4; i++)
+            {
+                <li class="principle reveal">
+                    <span class="principle-num">@i.ToString("00")</span>
+                    <div>
+                        <h3>@L[$"p{i}.title"]</h3>
+                        <p>@L[$"p{i}.text"]</p>
+                    </div>
+                </li>
+            }
+        </ol>
+    </section>
+
+    <section class="stats">
+        <div class="stat reveal"><strong>@Ventures.Length</strong><span>@L["stat1"]</span></div>
+        <div class="stat reveal"><strong>2</strong><span>@L["stat2"]</span></div>
+        <div class="stat reveal"><strong>100%</strong><span>@L["stat3"]</span></div>
+        <div class="stat reveal"><strong>∞</strong><span>@L["stat4"]</span></div>
+    </section>
+
+    <section id="about" class="section about">
+        <div class="about-art reveal" aria-hidden="true">
+            <div class="about-shape about-shape--a"></div>
+            <div class="about-shape about-shape--b"></div>
+            <div class="about-shape about-shape--c"></div>
+        </div>
+        <div class="about-copy reveal">
+            <p class="eyebrow">@L["about.eyebrow"]</p>
+            <h2>@L["about.title"]</h2>
+            <p>@L["about.p1"]</p>
+            <p>@L["about.p2"]</p>
+        </div>
+    </section>
+
+    <section id="contact" class="cta">
+        <h2 class="reveal">@L["cta.title"]</h2>
+        <p class="reveal">@L["cta.text"]</p>
+        <a class="btn btn--light reveal" href="mailto:hello@prantas.com">hello@prantas.com</a>
+    </section>
+</main>
+
+<footer class="footer">
+    <span class="footer-made">@L.Format("footer.copy", DateTime.Now.Year) @L["footer.made"] <svg class="heart" viewBox="0 0 24 24" role="img" aria-label="@L["footer.love"]"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.3 2.7 4.5 6.4 4.5c2.1 0 3.9 1.2 5.6 3.4 1.7-2.2 3.5-3.4 5.6-3.4 3.7 0 5.5 3.8 4 7.3C19.5 16.4 12 21 12 21z" /></svg> @L["footer.in"]@if (AppInfo.Version != "unknown") { <text> <span class="footer-sep" aria-hidden="true">·</span> <a class="footer-version" href="@AppInfo.ReleaseUrl" target="_blank" rel="noopener noreferrer" aria-label="@L.Format("footer.version", AppInfo.Version)">v@(AppInfo.Version)</a></text> }</span>
+    <span class="footer-links"><a href="#what">@L["nav.what"]</a><a href="#ventures">@L["nav.ventures"]</a><a href="#contact">@L["nav.contact"]</a></span>
+</footer>
+
+@code {
+    private IJSObjectReference? _module;
+
+    // Text lives in Localization/Strings.cs, keyed by Key; only language-neutral data is here.
+    private record Service(string Key, string Icon, string Color);
+    private record Venture(string Key, string Name, string Owner, string Color, string? Url = null);
+
+    private static readonly Service[] Services =
+    [
+        new("software", "◆", "papaya"),
+        new("platforms", "●", "petrol"),
+        new("wellbeing", "▲", "violet"),
+    ];
+
+    // Live ventures first, then coming soon.
+    private static readonly Venture[] Ventures =
+    [
+        new("eutuxia", "eutu_xia", "eftichia", "pink", "https://www.instagram.com/eutu_xia/"),
+        new("yaniswrites", "YanisWrites", "yanis", "papaya", "https://yaniswrites.com"),
+        new("uncut", "Yanis Uncut", "yanis", "ink", "https://www.instagram.com/yanisuncut/"),
+        new("filoxenio", "Filoxenio", "yanis", "petrol"),
+        new("yamma", "YAMMA", "yanis", "lime"),
+        new("physio", "Physio", "eftichia", "violet"),
+        new("sap", "Σε Απλά Ελληνικά", "yanis", "papaya"),
+        new("id", "Prantas ID", "prantas", "ink"),
+    ];
+
+    protected override void OnInitialized() => L.Changed += OnLanguageChanged;
+
+    private void OnLanguageChanged() => InvokeAsync(StateHasChanged);
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender) return;
+
+        try
+        {
+            _module = await JS.InvokeAsync<IJSObjectReference>("import", "./js/site.js");
+            await _module.InvokeVoidAsync("init");
+        }
+        catch (JSException)
+        {
+            // Animations are progressive enhancement; without the module the
+            // page falls back to everything visible (see .js-ready in site.css).
+        }
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        L.Changed -= OnLanguageChanged;
+
+        if (_module is null) return;
+
+        try
+        {
+            await _module.InvokeVoidAsync("dispose");
+            await _module.DisposeAsync();
+        }
+        catch (JSDisconnectedException)
+        {
+        }
+    }
+}

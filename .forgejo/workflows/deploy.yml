@@ -1,0 +1,85 @@
+name: Deploy
+
+# Fires on merge into release, not on the PR itself.
+on:
+  push:
+    branches: [release]
+
+# Never let two deploys race for the symlink.
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: docker
+    container:
+      image: mcr.microsoft.com/dotnet/sdk:10.0
+    steps:
+      # See ci.yml - actions/checkout needs node, which this image lacks.
+      # Authenticates with the per-job token; the repo is private.
+      - name: Checkout
+        env:
+          REPO_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          git config --global --add safe.directory "$PWD"
+          git init -q .
+          AUTH="$(printf 'x-access-token:%s' "$REPO_TOKEN" | base64 -w0)"
+          URL="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+          git -c http.extraheader="Authorization: Basic $AUTH" fetch --depth 1 "$URL" "$GITHUB_REF" \
+            || git -c http.extraheader="Authorization: Basic $AUTH" fetch --depth 1 "$URL" "$GITHUB_SHA"
+          git checkout -q FETCH_HEAD
+          git log --oneline -1
+
+      - name: Publish
+        run: dotnet publish src/Prantas.Web/Prantas.Web.csproj -c Release -o publish
+
+      - name: Install deploy tooling
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends openssh-client rsync
+
+      - name: Deploy to Proxmox container
+        env:
+          SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+          HOST: ${{ secrets.DEPLOY_HOST }}
+          USER: ${{ secrets.DEPLOY_USER }}
+        run: |
+          set -euo pipefail
+
+          mkdir -p ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/id_ed25519
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 700 ~/.ssh
+          chmod 600 ~/.ssh/id_ed25519 ~/.ssh/known_hosts
+
+          SSH="ssh -i $HOME/.ssh/id_ed25519 -o IdentitiesOnly=yes"
+          BASE=/var/www/prantas
+          REL="$(date -u +%Y%m%d-%H%M%S)-$(echo "$GITHUB_SHA" | cut -c1-7)"
+
+          # Ship into a fresh directory. Blazor fingerprints asset filenames, so
+          # overwriting the live directory in place would leave a window where
+          # index.html references hashes that are not on disk yet.
+          $SSH "$USER@$HOST" "mkdir -p $BASE/releases/$REL"
+          rsync -az --delete -e "$SSH" publish/wwwroot/ "$USER@$HOST:$BASE/releases/$REL/"
+
+          # Atomic swap: mv -T replaces the symlink in one syscall.
+          $SSH "$USER@$HOST" "
+            set -euo pipefail
+            ln -sfn $BASE/releases/$REL $BASE/current.tmp
+            mv -T $BASE/current.tmp $BASE/current
+            ls -1dt $BASE/releases/*/ | tail -n +6 | xargs -r rm -rf
+          "
+
+          echo "Deployed $REL"
+
+      - name: Smoke check
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+        run: |
+          set -euo pipefail
+          code=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 20 "$SITE_URL")
+          test "$code" = "200" || { echo "Site returned HTTP $code"; exit 1; }
+          echo "Site is up (HTTP $code)"
