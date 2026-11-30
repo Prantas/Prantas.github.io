@@ -12,5 +12,5 @@ public static class AppInfo
 
     /// <summary>Release page for this version. Tags are the bare semver, with no "v" prefix.</summary>
     public static string ReleaseUrl =>
-        $"https://forge.filoxenio.org/Prantas/com.prantas/releases/tag/{Version}";
+        $"https://github.com/Prantas/Prantas.github.io/releases/tag/{Version}";
 }

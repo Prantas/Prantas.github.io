@@ -8,6 +8,16 @@ is set in `src/Prantas.Web/Prantas.Web.csproj` and exposed in the page
 
 ## [Unreleased]
 
+### Changed
+- The repository moved from forge.filoxenio.org to GitHub
+  (`Prantas/Prantas.github.io`). The footer's version link points to the tag on
+  GitHub.
+- GitHub Actions deploys the site to GitHub Pages on push to `main`, replacing
+  the Forgejo workflows and the rsync deploy to nginx.
+
+### Removed
+- `deploy/` (self-hosting docs and nginx configs).
+
 ## [0.6.0] - 2026-10-12
 
 ### Added
@@ -118,10 +128,10 @@ is set in `src/Prantas.Web/Prantas.Web.csproj` and exposed in the page
 ### Changed
 - Home page vertically centered.
 
-[Unreleased]: https://forge.filoxenio.org/Prantas/com.prantas/compare/0.6.0...develop
-[0.6.0]: https://forge.filoxenio.org/Prantas/com.prantas/compare/0.5.0...0.6.0
-[0.5.0]: https://forge.filoxenio.org/Prantas/com.prantas/compare/0.4.0...0.5.0
-[0.4.0]: https://forge.filoxenio.org/Prantas/com.prantas/compare/0.3.0...0.4.0
-[0.3.0]: https://forge.filoxenio.org/Prantas/com.prantas/compare/0.2.0...0.3.0
-[0.2.0]: https://forge.filoxenio.org/Prantas/com.prantas/compare/0.1.0...0.2.0
-[0.1.0]: https://forge.filoxenio.org/Prantas/com.prantas/releases/tag/0.1.0
+[Unreleased]: https://github.com/Prantas/Prantas.github.io/compare/0.6.0...develop
+[0.6.0]: https://github.com/Prantas/Prantas.github.io/compare/0.5.0...0.6.0
+[0.5.0]: https://github.com/Prantas/Prantas.github.io/compare/0.4.0...0.5.0
+[0.4.0]: https://github.com/Prantas/Prantas.github.io/compare/0.3.0...0.4.0
+[0.3.0]: https://github.com/Prantas/Prantas.github.io/compare/0.2.0...0.3.0
+[0.2.0]: https://github.com/Prantas/Prantas.github.io/compare/0.1.0...0.2.0
+[0.1.0]: https://github.com/Prantas/Prantas.github.io/releases/tag/0.1.0

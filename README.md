@@ -41,17 +41,29 @@ Scroll reveals and card tilt are a progressive enhancement in
 
 ```
 src/Prantas.Web/     Blazor WebAssembly app (pages, layout, wwwroot assets)
-deploy/              Deployment docs and nginx configs
-.forgejo/workflows/  CI (PRs to release) and deploy (push to release)
+.github/workflows/   CI (PRs to main, pushes to develop) and deploy (push to main)
 ```
 
 ## Branching and releases
 
-`develop` is the integration branch; `release` is protected and **deploys to
-production on merge**. Open a PR from `develop` into `release` (CI must pass),
-merge it, then tag the release (tags look like `0.1.0`, no `v` prefix). Bump
-`<Version>` in [Prantas.Web.csproj](src/Prantas.Web/Prantas.Web.csproj) and update
-the changelog together. The version is exposed in the page `<head>` as
-`<meta name="app-version">` and is not shown in the UI.
+`develop` is the integration branch; `main` **deploys to production on push**.
+Open a pull request from `develop` into `main`, merge it once CI passes, then tag
+the release (tags look like `0.1.0`, no `v` prefix). Bump `<Version>` in
+[Prantas.Web.csproj](src/Prantas.Web/Prantas.Web.csproj) and update the changelog
+together. The footer shows the version and links to its tag on GitHub; it is also
+exposed in the page `<head>` as `<meta name="app-version">`.
 
-Infrastructure setup and troubleshooting are in [deploy/README.md](deploy/README.md).
+## Deployment
+
+[deploy.yml](.github/workflows/deploy.yml) publishes the app and ships its
+`wwwroot` to GitHub Pages. It can also be run by hand from the Actions tab.
+
+It depends on these repository settings, under **Settings → Pages**:
+
+- **Source** is **GitHub Actions**, not "Deploy from a branch".
+- **Custom domain** is `prantas.com`, with **Enforce HTTPS** on. DNS points the
+  apex at GitHub Pages (`A` records `185.199.108.153`, `185.199.109.153`,
+  `185.199.110.153`, `185.199.111.153`) and `www` at `prantas.github.io`
+  (`CNAME`). A `CNAME` file in the repository is ignored by Actions deployments.
+
+To roll back, revert the change on `main`.
